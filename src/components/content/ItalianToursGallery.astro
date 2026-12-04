@@ -1,0 +1,267 @@
+---
+import TourCard from "./TourCard.astro";
+import Container from "../layout/Container.astro";
+import { getPageTranslations } from "@/i18n/i18n";
+import type { Locale } from "@/types";
+import type { CollectionEntry } from "astro:content";
+import { Menu, Cloud, Building2, Palette, BookOpen } from "@lucide/astro";
+
+export interface Props {
+  locale: Locale;
+  italianToursGalleryData?: CollectionEntry<"italianToursGallery">["data"]["tours"];
+}
+
+const { locale, italianToursGalleryData } = Astro.props;
+
+// Get the translation function for this component
+const { t } = await getPageTranslations(locale, ["common", "ui", "home"]);
+
+// Use italianToursGalleryData directly
+const allTours =
+  italianToursGalleryData?.map((tour: any) => ({
+    id: tour.slug,
+    title: tour.title,
+    image: tour.images[0]?.image?.src,
+    duration: tour.duration,
+    href: `/tour/${tour.slug}`,
+    categories: tour.categories,
+    description: tour.description,
+  })) || [];
+---
+
+<!-- Italian Tours Gallery -->
+<section
+  id="tours"
+  class="pt-0 pb-24 bg-gradient-to-b from-primary/5 via-background to-background"
+>
+  <Container size="xl" padding="lg">
+    <div class="text-center mb-20">
+      <h2 class="text-5xl md:text-6xl font-bold mb-6 tracking-tight">
+        <span class="text-primary">{t("tours.title", "Авторские туры")}</span>
+        <span class="text-foreground"> по Лигурии</span>
+      </h2>
+
+      <div
+        class="w-32 h-1 bg-gradient-to-r from-transparent via-primary to-transparent mx-auto mb-6"
+      >
+      </div>
+
+      <p class="text-xl text-foreground/70 max-w-3xl mx-auto">
+        {
+          t(
+            "tours.description",
+            "Откройте для себя самые красивые места Лигурии со Светланой Жуковой"
+          )
+        }
+      </p>
+    </div>
+
+    <!-- Enhanced Tour Filters -->
+    <div class="mb-16">
+      <div class="flex flex-wrap justify-center gap-3">
+        <button
+          class="filter-btn px-6 py-3 rounded-xl bg-gradient-to-r from-primary to-primary/80 text-white text-sm font-bold shadow-lg border-2 border-primary transition-all duration-300 hover:shadow-xl hover:scale-105 active"
+          data-filter="all"
+        >
+          <span class="flex items-center gap-2">
+            <Menu class="w-4 h-4" />
+            {t("filters.all", "Все туры")}
+          </span>
+        </button>
+        <button
+          class="filter-btn px-6 py-3 rounded-xl bg-background text-foreground text-sm font-bold border-2 border-primary/30 transition-all duration-300 hover:bg-primary/10 hover:border-primary/50 hover:scale-105 shadow-md"
+          data-filter="coastal"
+        >
+          <span class="flex items-center gap-2">
+            <Cloud class="w-4 h-4" />
+            {t("filters.coastal", "Побережье")}
+          </span>
+        </button>
+        <button
+          class="filter-btn px-6 py-3 rounded-xl bg-background text-foreground text-sm font-bold border-2 border-primary/30 transition-all duration-300 hover:bg-primary/10 hover:border-primary/50 hover:scale-105 shadow-md"
+          data-filter="city"
+        >
+          <span class="flex items-center gap-2">
+            <Building2 class="w-4 h-4" />
+            {t("filters.city", "Городские")}
+          </span>
+        </button>
+        <button
+          class="filter-btn px-6 py-3 rounded-xl bg-background text-foreground text-sm font-bold border-2 border-primary/30 transition-all duration-300 hover:bg-primary/10 hover:border-primary/50 hover:scale-105 shadow-md"
+          data-filter="cultural"
+        >
+          <span class="flex items-center gap-2">
+            <Palette class="w-4 h-4" />
+            {t("filters.cultural", "Культурные")}
+          </span>
+        </button>
+        <button
+          class="filter-btn px-6 py-3 rounded-xl bg-background text-foreground text-sm font-bold border-2 border-primary/30 transition-all duration-300 hover:bg-primary/10 hover:border-primary/50 hover:scale-105 shadow-md"
+          data-filter="history"
+        >
+          <span class="flex items-center gap-2">
+            <BookOpen class="w-4 h-4" />
+            {t("filters.history", "Исторические")}
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <div
+      class="grid md:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-6"
+      id="tours-grid"
+    >
+      {
+        allTours.map((tour: any) => (
+          <div
+            class="tour-item h-full"
+            data-categories={JSON.stringify(tour.categories)}
+          >
+            <TourCard
+              tour={{
+                ...tour,
+                duration: tour.duration || "По запросу",
+              }}
+            />
+          </div>
+        ))
+      }
+    </div>
+  </Container>
+</section>
+
+<script>
+  // Tour Filter Functionality
+  document.addEventListener("DOMContentLoaded", function () {
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const tourItems = document.querySelectorAll(".tour-item");
+
+    // Filter functionality
+    function applyFilter() {
+      filterButtons.forEach((button) => {
+        button.addEventListener("click", function (this: HTMLElement) {
+          const filter = this.getAttribute("data-filter");
+          const currentActive = document.querySelector(".filter-btn.active");
+
+          // Don't process if same button is clicked
+          if (currentActive === this) return;
+
+          // Update active button - remove active state from all
+          filterButtons.forEach((btn) => {
+            btn.classList.remove("active");
+            // Reset to inactive state
+            btn.classList.remove(
+              "from-primary",
+              "to-primary/80",
+              "text-white",
+              "shadow-lg"
+            );
+            btn.classList.add(
+              "bg-background",
+              "text-foreground",
+              "border-primary/30",
+              "shadow-md"
+            );
+          });
+
+          // Add active state to clicked button
+          this.classList.add("active");
+          this.classList.remove(
+            "bg-background",
+            "text-foreground",
+            "border-primary/30",
+            "shadow-md"
+          );
+          this.classList.add(
+            "from-primary",
+            "to-primary/80",
+            "text-white",
+            "shadow-lg"
+          );
+
+          // Filter and show/hide items
+          tourItems.forEach((item) => {
+            const htmlItem = item as HTMLElement;
+            const categoriesStr = item.getAttribute("data-categories");
+            const categories = categoriesStr ? JSON.parse(categoriesStr) : [];
+
+            let shouldShow = false;
+
+            if (filter === "all") {
+              shouldShow = true;
+            } else if (
+              filter === "coastal" ||
+              filter === "city" ||
+              filter === "cultural" ||
+              filter === "history"
+            ) {
+              shouldShow = categories.includes(filter);
+            }
+
+            // Show items that match the filter
+            if (shouldShow) {
+              htmlItem.style.display = "block";
+            } else {
+              htmlItem.style.display = "none";
+            }
+          });
+        });
+      });
+    }
+
+    // Initialize filter functionality
+    applyFilter();
+  });
+</script>
+
+<style>
+  .filter-btn {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .filter-btn::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.2),
+      transparent
+    );
+    transition: left 0.5s;
+  }
+
+  .filter-btn:hover::before {
+    left: 100%;
+  }
+
+  .filter-btn.active {
+    background: linear-gradient(
+      135deg,
+      rgb(var(--primary)) 0%,
+      rgb(var(--primary-dark)) 100%
+    ) !important;
+  }
+
+  .tour-item {
+    display: flex;
+    height: 100%;
+    animation: fadeInUp 0.5s ease-out;
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+</style>

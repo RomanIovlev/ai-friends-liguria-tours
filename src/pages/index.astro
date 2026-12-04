@@ -1,0 +1,76 @@
+---
+import IntlBaseLayout from "@/layouts/IntlBaseLayout.astro";
+import { getPageTranslations } from "@/i18n/i18n";
+import { defaultLocale, type Locale } from "@/i18n/config";
+import { getEntry } from "astro:content";
+import Hero from "@/components/content/Hero.astro";
+import ItalianToursGallery from "@/components/content/ItalianToursGallery.astro";
+import LiguriaHistory from "@/components/content/LiguriaHistory.astro";
+import Reviews from "@/components/content/Reviews.astro";
+import { getCollection } from "astro:content";
+
+// Set locale to Russian
+const locale: Locale = defaultLocale;
+
+// Get the translation function for this page
+const { t } = await getPageTranslations(locale, ["common", "ui", "home"]);
+
+const heroEntry = await getEntry("hero", "hero");
+const heroData = heroEntry?.data;
+
+const toursEntry = await getCollection("italianToursGallery");
+const italianToursGalleryData = toursEntry && toursEntry[0]?.data;
+---
+
+<IntlBaseLayout
+  locale={locale}
+  pageNS={["common", "ui", "home"]}
+  seo={{
+    title: t(
+      "seo.title",
+      "Туры по Лигурии - Экскурсии с профессиональным гидом"
+    ),
+    description: t(
+      "seo.description",
+      "Откройте красоту Лигурии с профессиональным гидом Светланой Жуковой. Индивидуальные экскурсии по Генуе, Портофино, Чинкве-Терре и другим жемчужинам итальянской Ривьеры."
+    ),
+  }}
+>
+  <!-- Hero Section -->
+  {
+    heroData && (
+      <Hero
+        title={heroData.title}
+        mainTitle={heroData.mainTitle}
+        subtitle={heroData.subtitle}
+        description={heroData.description}
+        chips={heroData.chips}
+        actions={[
+          {
+            label: t("actions.book_now", "Забронировать"),
+            href: "/about-me?contact=true",
+            variant: "primary" as const,
+          },
+        ]}
+        galleryImages={heroData.images}
+        class="animate-fade-in"
+      />
+    )
+  }
+
+  <!-- Italian Tours Gallery -->
+  {
+    italianToursGalleryData && (
+      <ItalianToursGallery
+        locale={locale}
+        italianToursGalleryData={italianToursGalleryData.tours}
+      />
+    )
+  }
+
+  <!-- Liguria History Gallery -->
+  <LiguriaHistory locale={locale} />
+
+  <!-- Reviews Section -->
+  <Reviews locale={locale} />
+</IntlBaseLayout>

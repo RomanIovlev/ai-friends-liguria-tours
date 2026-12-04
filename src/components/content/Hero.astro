@@ -1,0 +1,133 @@
+---
+import type { Locale } from "@/i18n/config";
+import HeroGallery from "./HeroGallery.astro";
+import HeroText from "./HeroText.astro";
+import Container from "@/components/layout/Container.astro";
+import { getPageTranslations } from "@/i18n/i18n";
+import type { ImageMetadata } from "astro";
+
+export interface HeroAction {
+  label: string;
+  href: string;
+  variant?: "primary" | "secondary" | "outline";
+  external?: boolean;
+  icon?: string;
+}
+
+export interface Props {
+  title: string;
+  mainTitle: string;
+  subtitle?: string;
+  description?: string;
+  chips?: string[];
+  actions?: HeroAction[];
+  galleryImages?: Array<{
+    image: ImageMetadata;
+    alt: string;
+    title: string;
+    description: string;
+  }>;
+  class?: string;
+  locale?: Locale;
+}
+
+const {
+  mainTitle,
+  subtitle,
+  description,
+  chips = [],
+  galleryImages = [],
+  locale = "ru",
+} = Astro.props;
+
+// Get the translation function
+const { t } = await getPageTranslations(locale, ["ui"]);
+---
+
+<section class="relative border-none overflow-hidden">
+  <!-- Enhanced Gradient Background -->
+  <div
+    class="absolute inset-0 bg-gradient-to-b from-primary/15 via-primary/8 to-transparent"
+  >
+  </div>
+  <div
+    class="absolute top-0 right-0 w-96 h-96 bg-primary/10 rounded-full blur-3xl"
+  >
+  </div>
+  <div
+    class="absolute bottom-0 left-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl"
+  >
+  </div>
+
+  <Container size="xl" padding="lg">
+    <div
+      class="relative z-10 gap-12 md:gap-20 items-center min-h-screen pt-24 pb-12 flex flex-col w-full"
+    >
+      <!-- Top Side - Enhanced Title -->
+      <div
+        class="text-foreground text-center flex flex-col items-center gap-6 animate-fade-in"
+      >
+        <h1
+          class="text-5xl md:text-7xl font-bold mb-2 tracking-tight bg-gradient-to-r from-foreground via-primary to-foreground bg-clip-text"
+        >
+          {mainTitle}
+        </h1>
+
+        <div
+          class="w-32 h-1 bg-gradient-to-r from-transparent via-primary to-transparent"
+        >
+        </div>
+      </div>
+
+      <!-- Down Side - Gallery Preview with Enhanced Layout -->
+      <div class="relative flex flex-col gap-8 w-full items-start">
+        <!-- Tour Info and Gallery Row -->
+        <div class="flex flex-col lg:flex-row gap-8 w-full items-stretch">
+          <div class="w-full lg:w-1/2">
+            <HeroText
+              title={subtitle || ""}
+              description={description}
+              chips={chips}
+              t={t}
+            />
+          </div>
+          <div class="w-full lg:w-1/2 flex flex-col">
+            <HeroGallery galleryImages={galleryImages} locale={locale} />
+          </div>
+        </div>
+      </div>
+    </div>
+  </Container>
+</section>
+
+<style>
+  /* Smooth scroll behavior */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Focus styles for action buttons */
+  .focus\:ring-primary:focus {
+    --tw-ring-color: rgb(var(--primary) / var(--tw-ring-opacity));
+  }
+
+  .focus\:ring-secondary:focus {
+    --tw-ring-color: rgb(var(--secondary) / var(--tw-ring-opacity));
+  }
+
+  /* Fade-in animation */
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.8s ease-out;
+  }
+</style>

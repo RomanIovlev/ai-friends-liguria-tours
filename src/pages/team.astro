@@ -1,0 +1,144 @@
+---
+import IntlBaseLayout from "@/layouts/IntlBaseLayout.astro";
+import { getLocaleStaticPaths } from "@/i18n/i18n";
+import type { Locale } from "@/i18n/config";
+
+// Layout components
+import Container from "@/components/layout/Container.astro";
+
+// Generate static paths for all supported locales
+export async function getStaticPaths() {
+  return getLocaleStaticPaths();
+}
+
+const locale = "ru";
+---
+
+<IntlBaseLayout
+  locale={locale}
+  pageNS={["common"]}
+  seo={{
+    title:
+      "AI Friends Agency - Professional Website Development | Liguria Tours",
+    description:
+      "This website was developed by AI Friends Agency - specialists in creating high-performance websites with perfect SEO for small businesses and entrepreneurs.",
+  }}
+>
+  <section class="py-20">
+    <Container size="md">
+      <div class="prose prose-lg max-w-none">
+        <h2 class="text-4xl font-bold text-foreground mb-6">
+          Developed by AI Friends Agency
+        </h2>
+
+        <p class="text-xl text-muted-foreground mb-8">
+          This professional website was designed and developed by{" "}
+          <a
+            href="https://www.ai-friends.org"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-bold text-foreground hover:text-primary transition-colors"
+          >
+            AI Friends Agency
+          </a>{" "}
+          - specialists in creating high-performance websites for small businesses,
+          freelancers, and entrepreneurs.
+        </p>
+
+        <h3 class="text-2xl font-semibold text-foreground mb-6 mt-12">
+          Why AI Friends Agency?
+        </h3>
+
+        <div class="space-y-4 mb-8">
+          <div class="flex items-start gap-3">
+            <span class="text-primary text-xl font-bold">✓</span>
+            <div>
+              <strong class="text-foreground">Perfect SEO Rankings</strong>
+              <span class="text-muted-foreground">
+                {" "}
+                - Optimized for maximum visibility
+              </span>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3">
+            <span class="text-primary text-xl font-bold">✓</span>
+            <div>
+              <strong class="text-foreground">Top Performance Scores</strong>
+              <span class="text-muted-foreground">
+                {" "}
+                - Lightning-fast loading times
+              </span>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3">
+            <span class="text-primary text-xl font-bold">✓</span>
+            <div>
+              <strong class="text-foreground">Professional Design</strong>
+              <span class="text-muted-foreground">
+                {" "}
+                - Custom, responsive UX design
+              </span>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3">
+            <span class="text-primary text-xl font-bold">✓</span>
+            <div>
+              <strong class="text-foreground">Technical Excellence</strong>
+              <span class="text-muted-foreground">
+                {" "}
+                - We handle domains, hosting, and all technical details
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="text-2xl font-semibold text-foreground mb-6 mt-12">
+          Our Services
+        </h3>
+
+        <ul class="space-y-4 mb-8 list-none">
+          <li class="pl-6 border-l-4 border-primary py-2">
+            <strong class="text-foreground">Business Website</strong>
+            <span class="text-muted-foreground">
+              {" "}
+              - Professional frontend-only sites
+            </span>
+          </li>
+
+          <li class="pl-6 border-l-4 border-primary py-2">
+            <strong class="text-foreground">Business Pro</strong>
+            <span class="text-muted-foreground">
+              {" "}
+              - Full-stack solutions with backend
+            </span>
+          </li>
+
+          <li class="pl-6 border-l-4 border-primary py-2">
+            <strong class="text-foreground">E-Commerce Pro</strong>
+            <span class="text-muted-foreground">
+              {" "}
+              - Complete online stores with CRM
+            </span>
+          </li>
+        </ul>
+
+        <div class="mt-12 text-center">
+          <p class="text-lg text-foreground">
+            <strong>Visit us:</strong>{" "}
+            <a
+              href="https://www.ai-friends.org"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-primary hover:underline focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 rounded-sm"
+            >
+              www.ai-friends.org
+            </a>
+          </p>
+        </div>
+      </div>
+    </Container>
+  </section>
+</IntlBaseLayout>
